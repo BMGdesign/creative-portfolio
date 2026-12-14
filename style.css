@@ -2147,7 +2147,11 @@ css
   }
   
   .art-core {
-    transform: scale(0.82);
+    width: 130px !important;
+    height: 130px !important;
+  }
+  .art-core span {
+   font-size: 1.5rem !important;
   }
 
   /* 2. Centers "Let's create something together." cleanly on mobile */
