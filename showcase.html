@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Audio | Object Study — 04</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23161813' stroke='%23c8cfa0' stroke-width='3'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='22' fill='%23f4f4f0' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Scoped Styles for Aether Showcase (Object Study — 04) */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Scroll-Choreographed Hardware Stage */
+    .scroll-stage-section {
+      padding: 4rem 0 6rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .scroll-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .sticky-device-wrap {
+      position: sticky;
+      top: 110px;
+      height: 440px;
+      border-radius: 20px;
+      border: 1px solid rgba(200, 207, 160, 0.4);
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(200, 207, 160, 0.2),
+        rgba(22, 24, 19, 0.96) 72%
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.75rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .device-hud {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c8cfa0;
+    }
+
+    /* Kinetic Acoustic Object */
+    .aether-object {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease-out;
+    }
+
+    .aether-chassis {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 207, 160, 0.75);
+      background: radial-gradient(circle at 35% 35%, #262920, #12140f 80%);
+      box-shadow: inset 0 2px 12px rgba(255, 255, 255, 0.08),
+                  0 0 40px rgba(200, 207, 160, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .aether-dial {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid #c8cfa0;
+      background: #161813;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif, Georgia, serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: #f4f4f0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .aether-wave {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(200, 207, 160, 0.45);
+      animation: pulseWave 4s ease-in-out infinite;
+    }
+
+    .aether-wave.second {
+      inset: -16px;
+      border-style: solid;
+      border-color: rgba(200, 207, 160, 0.18);
+      animation-delay: 1s;
+    }
+
+    /* Mode Switcher inside Sticky Stage */
+    .sound-modes {
+      display: flex;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+
+    .mode-pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(22, 24, 19, 0.75);
+      color: rgba(244, 244, 240, 0.8);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-pill:hover,
+    .mode-pill.active {
+      border-color: #c8cfa0;
+      background: #c8cfa0;
+      color: #161813;
+    }
+
+    /* Scrolling Narrative Chapters */
+    .story-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 6rem;
+      padding: 2rem 0 4rem 0;
+    }
+
+    .chapter-card {
+      padding: 2.25rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .chapter-num {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: #c8cfa0;
+      margin-bottom: 0.65rem;
+    }
+
+    .chapter-card h3 {
+      font-family: var(--font-serif, Georgia, serif);
+      font-size: 1.65rem;
+      color: #f4f4f0;
+      margin: 0 0 0.85rem 0;
+    }
+
+    .chapter-card p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: rgba(244, 244, 240, 0.75);
+      margin: 0;
+    }
+
+    @keyframes pulseWave {
+      0%, 100% { transform: scale(0.96); opacity: 0.45; }
+      50% { transform: scale(1.06); opacity: 0.9; }
+    }
+
+    @media (max-width: 860px) {
+      .scroll-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sticky-device-wrap {
+        position: relative;
+        top: 0;
+        height: 360px;
+      }
+
+      .story-chapters {
+        gap: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="case-study-page">
+
+  <header class="case-header">
+    <div class="container case-nav">
+      <a href="index.html" class="brand-link">MY CREATIVE WORLD</a>
+      <a href="index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Editorial Product Hero -->
+    <section class="case-hero">
+      <div class="container">
+        <span class="eyebrow">04 / Product Showcase</span>
+        <h1 class="case-title">Aether Audio — 01</h1>
+        <p class="case-lead">
+          A scroll-choreographed product storytelling experience pairing sticky hardware visualization with tactile acoustic mode controls.
+        </p>
+
+        <div class="case-meta">
+          <div class="meta-item">
+            <span class="meta-label">Study</span>
+            <span class="meta-value">Object Study — 04</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Technique</span>
+            <span class="meta-value">Scroll Choreography & Sticky UI</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Stack</span>
+            <span class="meta-value">HTML, CSS, IntersectionObserver</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Category</span>
+            <span class="meta-value">Creative Development</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sticky Scroll Choreography Stage -->
+    <section class="scroll-stage-section">
+      <div class="container">
+        <span class="eyebrow">Interactive Narrative</span>
+        <h2 class="section-title">Scroll to Explore Architecture</h2>
+
+        <div class="scroll-layout">
+          <!-- Left: Sticky Hardware Object -->
+          <div class="sticky-device-wrap">
+            <div class="device-hud">
+              <span id="hud-chapter">CHAPTER 01 — CHASSIS</span>
+              <span id="hud-freq">432 HZ</span>
+            </div>
+
+            <div class="aether-object" id="aether-object">
+              <div class="aether-wave"></div>
+              <div class="aether-wave second"></div>
+              <div class="aether-chassis">
+                <div class="aether-dial" id="aether-dial">AE—01</div>
+              </div>
+            </div>
+
+            <div class="sound-modes">
+              <button class="mode-pill active" data-freq="432 HZ" data-scale="1">Ambient</button>
+              <button class="mode-pill" data-freq="528 HZ" data-scale="1.12">Studio</button>
+              <button class="mode-pill" data-freq="639 HZ" data-scale="1.22">Spatial</button>
+            </div>
+          </div>
+
+          <!-- Right: Scroll-Triggered Story Chapters -->
+          <div class="story-chapters">
+            <article class="chapter-card reveal-item" data-chapter="CHAPTER 01 — CHASSIS">
+              <span class="chapter-num">01 / INDUSTRIAL FORM</span>
+              <h3>Anodized Midnight Enclosure</h3>
+              <p>
+                Machined from bead-blasted aluminum in our signature Midnight Forest finish, the circular acoustic chamber eliminates internal standing waves while grounding the desk environment.
+              </p>
+            </article>
+
+            <article class="chapter-card reveal-item" data-chapter="CHAPTER 02 — TACTILE DIAL">
+              <span class="chapter-num">02 / HAPTIC CONTROL</span>
+              <h3>Weighted Rotary Interface</h3>
+              <p>
+                Every rotation of the central sage-ringed dial maps directly to harmonic frequency shifts—combining physical resistance with real-time visual feedback.
+              </p>
+            </article>
+
+            <article class="chapter-card reveal-item" data-chapter="CHAPTER 03 — ACOUSTICS">
+              <span class="chapter-num">03 / SPATIAL FIELD</span>
+              <h3>360° Omnidirectional Projection</h3>
+              <p>
+                Dual concentric waveguides disperse warm, balanced sound evenly across the room without sweet-spot distortion, adapting dynamically to ambient room acoustics.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Closing CTA -->
+    <section class="case-section">
+      <div class="container">
+        <div class="contact-card">
+          <span class="eyebrow">Portfolio Complete</span>
+          <h2 class="section-title">Four studies. One unified system.</h2>
+          <p class="contact-sub">
+            From editorial design systems and live API telemetry to scroll-choreographed product storytelling.
+          </p>
+
+          <div class="story-chapters">
+            <article class="chapter-card reveal-item" data-chapter="CHAPTER 01 — CHASSIS">
+              <span class="chapter-num">01 / INDUSTRIAL FORM</span>
+              <h3>Anodized Midnight Enclosure</h3>
+              <p>
+                Machined from bead-blasted aluminum in my signature Midnight Forest finish, the circular acoustic chamber eliminates internal standing waves while grounding the desk environment.
+              </p>
+            </article>
+
+            <article class="chapter-card reveal-item" data-chapter="CHAPTER 02 — TACTILE DIAL">
+              <span class="chapter-num">02 / HAPTIC CONTROL</span>
+              <h3>Weighted Rotary Interface</h3>
+              <p>
+                Every rotation of the central sage-ringed dial maps directly to harmonic frequency shifts—combining physical resistance with real-time visual feedback.
+              </p>
+            </article>
+
+            <article class="chapter-card reveal-item" data-chapter="CHAPTER 03 — ACOUSTICS">
+              <span class="chapter-num">03 / SPATIAL FIELD</span>
+              <h3>360° Omnidirectional Projection</h3>
+              <p>
+                Dual concentric waveguides disperse warm, balanced sound evenly across the room without sweet-spot distortion, adapting dynamically to ambient room acoustics.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Closing CTA -->
+    <section class="case-section">
+      <div class="container">
+        <div class="contact-card">
+          <span class="eyebrow">Portfolio Complete</span>
+          <h2 class="section-title">Four studies. One unified system.</h2>
+          <p class="contact-sub">
+            From editorial design systems and live API telemetry to scroll-choreographed product storytelling.
+          </p>
+          <div class="contact-actions">
+            <a href="index.html#projects" class="contact-btn primary">← Back to Portfolio</a>
+            <a href="index.html#contact" class="contact-btn">Get In Touch ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">MY CREATIVE WORLD</span>
+      <span class="footer-copy">© 2026 Brayan Murillo — Design Engineer & Creative Developer.</span>
+    </div>
+  </footer>
+
+  <script>
+    const chapters = document.querySelectorAll('.chapter-card');
+    const hudChapter = document.getElementById('hud-chapter');
+    const aetherDial = document.getElementById('aether-dial');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            hudChapter.textContent = entry.target.dataset.chapter;
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    chapters.forEach((ch) => observer.observe(ch));
+
+    window.addEventListener('scroll', () => {
+      const rotation = window.scrollY * 0.18;
+      aetherDial.style.transform = `rotate(${rotation}deg)`;
+    });
+
+    const modePills = document.querySelectorAll('.mode-pill');
+    const hudFreq = document.getElementById('hud-freq');
+    const aetherObj = document.getElementById('aether-object');
+
+    modePills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        modePills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        hudFreq.textContent = pill.dataset.freq;
+        aetherObj.style.transform = `scale(${pill.dataset.scale})`;
+      });
+    });
+  </script>
+
+</body>
+</html>

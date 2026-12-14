@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First Website | Case Study</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="case-study-page">
+
+  <header class="case-header">
+    <div class="container case-nav">
+      <a href="index.html" class="brand-link">MY CREATIVE WORLD</a>
+      <a href="index.html" class="back-link" onclick="if (window.history.length > 1 || window.opener){ window.close(); return false;}">← Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Case Study Hero -->
+    <section class="case-hero">
+      <div class="container">
+        <span class="eyebrow">01 / Case Study</span>
+        <h1 class="case-title">My First Website</h1>
+        <p class="case-lead">
+          Designing and building an editorial, atmospheric creative portfolio from scratch with clean HTML, CSS, and JavaScript.
+        </p>
+
+        <div class="case-meta">
+          <div class="meta-item">
+            <span class="meta-label">Role</span>
+            <span class="meta-value">Design & Development</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Stack</span>
+            <span class="meta-value">HTML, CSS, JavaScript</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Year</span>
+            <span class="meta-value">2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Focus</span>
+            <span class="meta-value">Editorial UI & Motion</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Project Preview Showcase -->
+    <section class="case-section">
+      <div class="container">
+        <div class="showcase-frame">
+          <div class="showcase-bar">
+            <span></span><span></span><span></span>
+            <p>creative-portfolio — index.html</p>
+          </div>
+          <div class="showcase-media">
+            <img src="My porfolio-preview.png" alt="My Creative World Website Preview" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Overview: Goal / Process / Learned -->
+    <section class="case-section">
+      <div class="container">
+        <span class="eyebrow">02 / Overview</span>
+        <h2 class="section-title">Project Foundation</h2>
+
+        <div class="overview-grid">
+          <div class="overview-col">
+            <span class="overview-num">01</span>
+            <h3>The Goal</h3>
+            <p>
+              Create a personal creative portfolio that feels calm, intentional, and visually distinct—combining editorial typography with subtle interactive details.
+            </p>
+          </div>
+
+          <div class="overview-col">
+            <span class="overview-num">02</span>
+            <h3>The Process</h3>
+            <p>
+              Started with a dark midnight-forest color palette, built a consistent container grid system, and iterated on spacing, hierarchy, and hover states.
+            </p>
+          </div>
+
+          <div class="overview-col">
+            <span class="overview-num">03</span>
+            <h3>What I Learned</h3>
+            <p>
+              How CSS Grid, typography scale, and consistent margins transform individual sections into a cohesive, studio-level user experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Design Decisions (2x2 Grid) -->
+    <section class="case-section">
+      <div class="container">
+        <span class="eyebrow">03 / Visual Direction</span>
+        <h2 class="section-title">Design Decisions</h2>
+
+        <div class="decision-grid">
+          <div class="decision-card">
+            <div class="decision-visual visual-palette" aria-hidden="true">
+              <span class="swatch dark"></span>
+              <span class="swatch olive"></span>
+              <span class="swatch sage"></span>
+              <span class="swatch cream"></span>
+            </div>
+            <h3>Color & Atmosphere</h3>
+            <p>
+              Used a deep midnight-forest palette paired with soft sage accents to create a calm, focused environment without harsh contrast.
+            </p>
+          </div>
+
+          <div class="decision-card">
+            <div class="decision-visual visual-motion" aria-hidden="true">
+              <div class="motion-orb">BM</div>
+            </div>
+            <h3>Motion</h3>
+            <p>
+              Subtle animations and gentle hover transitions guide the eye naturally without overwhelming the reading experience.
+            </p>
+          </div>
+
+          <div class="decision-card">
+            <div class="decision-visual visual-interaction" aria-hidden="true">
+              <span class="demo-pill">Explore my work ↗</span>
+            </div>
+            <h3>Interaction</h3>
+            <p>
+              Designed tactile outlined pills, smooth section scrolling, and responsive hover states so every clickable element feels rewarding.
+            </p>
+          </div>
+
+          <div class="decision-card">
+            <div class="decision-visual visual-layout" aria-hidden="true">
+              <div class="mini-cols">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <h3>Layout</h3>
+            <p>
+              Anchored every section inside a unified container width with clear typographic hierarchy and generous breathing room.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Challenges & Solutions -->
+    <section class="case-section">
+      <div class="container">
+        <span class="eyebrow">04 / Problem Solving</span>
+        <h2 class="section-title">Challenges & Solutions</h2>
+
+        <div class="challenges-list">
+          <div class="challenge-row">
+            <span class="challenge-num">01</span>
+            <div class="challenge-body">
+              <h3>Balancing Visual Consistency Across Sections</h3>
+              <p class="problem">
+                Early layouts used heavy boxes around every section, making the page feel disconnected from the open hero.
+              </p>
+              <p class="solution">
+                <span class="sol-badge">Solution</span> Unified every section under a single <code>.container</code> width and removed unnecessary outer borders so content breathes directly on the dark background.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-row">
+            <span class="challenge-num">02</span>
+            <div class="challenge-body">
+              <h3>Maintaining Symmetry in Multi-Column Cards</h3>
+              <p class="problem">
+                Different description lengths caused project cards and bottom tags to sit unevenly across columns.
+              </p>
+              <p class="solution">
+                <span class="sol-badge">Solution</span> Structured card interiors with CSS Grid row tracks (<code>auto 1fr auto</code>) so titles and tag baselines align cleanly.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-row">
+            <span class="challenge-num">03</span>
+            <div class="challenge-body">
+              <h3>Refining Navigation & Scroll Behavior</h3>
+              <p class="problem">
+                Sticky header positioning initially overlapped section headings when jumping to anchor links.
+              </p>
+              <p class="solution">
+                <span class="sol-badge">Solution</span> Added <code>scroll-margin-top</code> to target sections so each jump stops cleanly above the eyebrow label.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final Outcome & Next CTA -->
+    <section class="case-section">
+      <div class="container">
+        <div class="contact-card">
+          <span class="eyebrow">05 / Final Outcome</span>
+          <h2 class="section-title">More ideas. More experiments.</h2>
+          <p class="contact-sub">
+            This portfolio serves as a living foundation—built to evolve as new creative coding studies and design experiments take shape.
+          </p>
+          <div class="contact-actions">
+            <a href="index.html#projects" class="contact-btn primary" onclick="if (window.history.length > 1 || window.opener)
+             { window.close(); return false; }">← Back to Projects</a>
+            <a href="index.html#contact" class="contact-btn">Get In Touch ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">MY CREATIVE WORLD</span>
+      <span class="footer-copy">© 2026 Brayan Murillo. Built with HTML, CSS & JS.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

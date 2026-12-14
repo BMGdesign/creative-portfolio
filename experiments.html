@@ -1,0 +1,210 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Experiments | Object Study — 02</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="case-study-page">
+
+  <!-- Matching Top Navbar -->
+  <header class="case-header">
+    <div class="container case-nav">
+      <a href="index.html" class="brand-link">MY CREATIVE WORLD</a>
+      <a href="index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Lab Hero -->
+    <section class="case-hero">
+      <div class="container">
+        <span class="eyebrow">02 / Creative Lab</span>
+        <h1 class="case-title">Creative Experiments</h1>
+        <p class="case-lead">
+          An interactive sandbox exploring motion physics, magnetic cursor tracking, ambient lighting, and tactile UI micro-interactions.
+        </p>
+
+        <div class="case-meta">
+          <div class="meta-item">
+            <span class="meta-label">Study</span>
+            <span class="meta-value">Object Study — 02</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Stack</span>
+            <span class="meta-value">HTML, CSS, Vanilla JS</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Mode</span>
+            <span class="meta-value">Interactive Sandbox</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <span class="meta-value">Ongoing / 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Studies Grid -->
+    <section class="case-section">
+      <div class="container">
+        <span class="eyebrow">Playable Studies</span>
+        <h2 class="section-title">Interactive Sandbox</h2>
+
+        <div class="lab-grid">
+
+          <!-- Study 01: Magnetic Cursor Orb -->
+          <div class="lab-card">
+            <div class="lab-stage" id="magnetic-stage">
+              <span class="stage-hint">Move cursor inside frame</span>
+              <div class="magnetic-orb" id="magnetic-orb">BM</div>
+            </div>
+            <div class="lab-info">
+              <span class="lab-num">EXP — 01</span>
+              <h3>Magnetic Cursor Orb</h3>
+              <p>Tracks pointer coordinates inside the stage and applies smooth spring-like translation toward the cursor.</p>
+            </div>
+          </div>
+
+          <!-- Study 02: Kinetic Orbital Rings -->
+          <div class="lab-card">
+            <div class="lab-stage" id="orbit-stage">
+              <span class="stage-hint">Click stage to reverse & boost</span>
+              <div class="kinetic-system" id="kinetic-system">
+                <div class="k-ring outer"></div>
+                <div class="k-ring middle"></div>
+                <div class="k-core"></div>
+              </div>
+            </div>
+            <div class="lab-info">
+              <span class="lab-num">EXP — 02</span>
+              <h3>Kinetic Orbital Rings</h3>
+              <p>Layered CSS keyframe rotations with JavaScript state toggling to reverse direction and accelerate spin speed.</p>
+            </div>
+          </div>
+
+          <!-- Study 03: Ambient Atmosphere Switcher -->
+    <div class="lab-card">
+          <div class="lab-stage theme-stage" id="theme-stage" data-mood="ambient">
+          <span class="stage-hint" id="mood-label">GLOW — AMBIENT SAGE</span>
+          <div class="mood-controls">
+         <button class="mood-btn" data-theme="subtle">Subtle</button>
+         <button class="mood-btn active" data-theme="ambient">Ambient</button>
+         <button class="mood-btn" data-theme="radiant">Radiant</button>
+    </div>
+  </div>
+  <div class="lab-info">
+    <span class="lab-num">EXP — 03</span>
+    <h3>Luminescence & Glow Study</h3>
+    <p>Modulates radial spotlight spread and border luminescence within the signature Midnight Forest palette.</p>
+  </div>
+</div>
+
+          <!-- Study 04: Tactile Ripple Pill -->
+          <div class="lab-card">
+            <div class="lab-stage" id="ripple-stage">
+              <span class="stage-hint">Click button for radial pulse</span>
+              <button class="tactile-btn" id="tactile-btn">
+                Trigger Pulse ↗
+              </button>
+            </div>
+            <div class="lab-info">
+              <span class="lab-num">EXP — 04</span>
+              <h3>Tactile Ripple Interaction</h3>
+              <p>Calculates click coordinates relative to the button bounds to spawn an expanding radial wave on press.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Closing CTA -->
+    <section class="case-section">
+      <div class="container">
+        <div class="contact-card">
+          <span class="eyebrow">Next Step</span>
+          <h2 class="section-title">Always experimenting.</h2>
+          <p class="contact-sub">
+            More WebGL, scroll-driven animations, and interactive interface studies are added here as I build them.
+          </p>
+          <div class="contact-actions">
+            <a href="index.html#projects" class="contact-btn primary">← Back to Projects</a>
+            <a href="project.html" class="contact-btn">View Case Study 01 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">MY CREATIVE WORLD</span>
+      <span class="footer-copy">© 2026 Brayan Murillo. Built with HTML, CSS & JS.</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Lab JavaScript -->
+  <script>
+    // EXP 01: Magnetic Cursor Orb
+    const magStage = document.getElementById('magnetic-stage');
+    const magOrb = document.getElementById('magnetic-orb');
+
+    magStage.addEventListener('mousemove', (e) => {
+      const rect = magStage.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      magOrb.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px) scale(1.08)`;
+    });
+
+    magStage.addEventListener('mouseleave', () => {
+      magOrb.style.transform = 'translate(0px, 0px) scale(1)';
+    });
+
+    // EXP 02: Kinetic Orbital Rings Toggle
+    const orbitStage = document.getElementById('orbit-stage');
+    const kineticSystem = document.getElementById('kinetic-system');
+
+    orbitStage.addEventListener('click', () => {
+      kineticSystem.classList.toggle('boosted');
+    });
+
+    // EXP 03: Ambient Atmosphere Switcher
+    const themeStage = document.getElementById('theme-stage');
+    const moodLabel = document.getElementById('mood-label');
+    const moodBtns = document.querySelectorAll('.mood-btn');
+
+    const moodNames = {
+      subtle: 'GLOW — SUBTLE CHARCOAL',
+      ambient: 'GLOW — AMBIENT SAGE',
+      radiant: 'GLOW — RADIANT FOREST'
+    };
+
+    moodBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        moodBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selected = btn.dataset.theme;
+        themeStage.dataset.mood = selected;
+        moodLabel.textContent = moodNames[selected];
+      });
+    });
+
+    // EXP 04: Tactile Ripple Button
+    const tactileBtn = document.getElementById('tactile-btn');
+
+    tactileBtn.addEventListener('click', (e) => {
+      const rect = tactileBtn.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'btn-ripple';
+      ripple.style.left = `${e.clientX - rect.left}px`;
+      ripple.style.top = `${e.clientY - rect.top}px`;
+      tactileBtn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+  </script>
+
+</body>
+</html>
