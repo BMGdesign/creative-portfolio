@@ -2146,15 +2146,8 @@ css
     margin: 0 !important;
   }
   
-  .hero-orb,
-  .orb-core,
-  .bm-orb {
-    transform: scale(0.84);
-  }
-
-  .orbit-ring,
-  .hero-orbit {
-    transform: scale(1.08);
+  .art-core {
+    transform: scale(0.82);
   }
 
   /* 2. Centers "Let's create something together." cleanly on mobile */
@@ -2177,9 +2170,6 @@ css
     font-size: 0.8rem !important;
   }
 
-  .contact-card .section-title {
-    text-align: center;
-  }
 }
             
              
