@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aether Audio | Object Study — 04</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23161813' stroke='%23c8cfa0' stroke-width='3'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='22' fill='%23f4f4f0' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23161813' stroke='%23c8cfa0' stroke-width='3'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='22' fill='%23f4f4f0' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E">
   <style>
     /* Scoped Styles for Aether Showcase (Object Study — 04) */
     .reveal-item {
@@ -71,7 +71,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.15s ease-out;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .aether-chassis {
@@ -101,7 +101,8 @@
       font-size: 0.85rem;
       letter-spacing: 0.12em;
       color: #f4f4f0;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 20px rgba(200, 207, 160, 0.2);
+      will-change: transform;
     }
 
     .aether-wave {
@@ -188,6 +189,18 @@
       50% { transform: scale(1.06); opacity: 0.9; }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .aether-wave {
+        animation: none;
+      }
+    }
+
     @media (max-width: 860px) {
       .scroll-layout {
         grid-template-columns: 1fr;
@@ -267,10 +280,10 @@
               </div>
             </div>
 
-            <div class="sound-modes">
-              <button class="mode-pill active" data-freq="432 HZ" data-scale="1">Ambient</button>
-              <button class="mode-pill" data-freq="528 HZ" data-scale="1.12">Studio</button>
-              <button class="mode-pill" data-freq="639 HZ" data-scale="1.22">Spatial</button>
+            <div class="sound-modes" role="group" aria-label="Acoustic preset modes">
+              <button type="button" class="mode-pill active" data-freq="432 HZ" data-scale="1">Ambient</button>
+              <button type="button" class="mode-pill" data-freq="528 HZ" data-scale="1.12">Studio</button>
+              <button type="button" class="mode-pill" data-freq="639 HZ" data-scale="1.22">Spatial</button>
             </div>
           </div>
 
@@ -281,45 +294,6 @@
               <h3>Anodized Midnight Enclosure</h3>
               <p>
                 Machined from bead-blasted aluminum in our signature Midnight Forest finish, the circular acoustic chamber eliminates internal standing waves while grounding the desk environment.
-              </p>
-            </article>
-
-            <article class="chapter-card reveal-item" data-chapter="CHAPTER 02 — TACTILE DIAL">
-              <span class="chapter-num">02 / HAPTIC CONTROL</span>
-              <h3>Weighted Rotary Interface</h3>
-              <p>
-                Every rotation of the central sage-ringed dial maps directly to harmonic frequency shifts—combining physical resistance with real-time visual feedback.
-              </p>
-            </article>
-
-            <article class="chapter-card reveal-item" data-chapter="CHAPTER 03 — ACOUSTICS">
-              <span class="chapter-num">03 / SPATIAL FIELD</span>
-              <h3>360° Omnidirectional Projection</h3>
-              <p>
-                Dual concentric waveguides disperse warm, balanced sound evenly across the room without sweet-spot distortion, adapting dynamically to ambient room acoustics.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Closing CTA -->
-    <section class="case-section">
-      <div class="container">
-        <div class="contact-card">
-          <span class="eyebrow">Portfolio Complete</span>
-          <h2 class="section-title">Four studies. One unified system.</h2>
-          <p class="contact-sub">
-            From editorial design systems and live API telemetry to scroll-choreographed product storytelling.
-          </p>
-
-          <div class="story-chapters">
-            <article class="chapter-card reveal-item" data-chapter="CHAPTER 01 — CHASSIS">
-              <span class="chapter-num">01 / INDUSTRIAL FORM</span>
-              <h3>Anodized Midnight Enclosure</h3>
-              <p>
-                Machined from bead-blasted aluminum in my signature Midnight Forest finish, the circular acoustic chamber eliminates internal standing waves while grounding the desk environment.
               </p>
             </article>
 
@@ -369,28 +343,47 @@
   </footer>
 
   <script>
-    const chapters = document.querySelectorAll('.chapter-card');
+    const chapters = document.querySelectorAll('.story-chapters .chapter-card');
     const hudChapter = document.getElementById('hud-chapter');
     const aetherDial = document.getElementById('aether-dial');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            hudChapter.textContent = entry.target.dataset.chapter;
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
+    if (chapters.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              if (hudChapter && entry.target.dataset.chapter) {
+                hudChapter.textContent = entry.target.dataset.chapter;
+              }
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
 
-    chapters.forEach((ch) => observer.observe(ch));
+      chapters.forEach((ch) => observer.observe(ch));
+    } else {
+      chapters.forEach((ch) => ch.classList.add('is-visible'));
+    }
 
-    window.addEventListener('scroll', () => {
-      const rotation = window.scrollY * 0.18;
-      aetherDial.style.transform = `rotate(${rotation}deg)`;
-    });
+    if (aetherDial && !prefersReducedMotion) {
+      let ticking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(() => {
+            const rotation = (window.scrollY * 0.18).toFixed(1);
+            aetherDial.style.transform = `rotate(${rotation}deg)`;
+            ticking = false;
+          });
+        },
+        { passive: true }
+      );
+    }
 
     const modePills = document.querySelectorAll('.mode-pill');
     const hudFreq = document.getElementById('hud-freq');
@@ -400,11 +393,17 @@
       pill.addEventListener('click', () => {
         modePills.forEach((p) => p.classList.remove('active'));
         pill.classList.add('active');
-        hudFreq.textContent = pill.dataset.freq;
-        aetherObj.style.transform = `scale(${pill.dataset.scale})`;
+        if (hudFreq && pill.dataset.freq) {
+          hudFreq.textContent = pill.dataset.freq;
+        }
+        if (aetherObj && pill.dataset.scale) {
+          aetherObj.style.transform = `scale(${pill.dataset.scale})`;
+        }
       });
     });
   </script>
 
 </body>
 </html>
+```[cite: 3]
+

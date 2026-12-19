@@ -35,12 +35,10 @@
           Crafting tactile interfaces, cohesive design systems, and
           motion-driven web experiences from the ground up.
         </p>
-        <div class="hero-actions">
-            <a href="#projects"
-            class="hero-cta"> Explore my work <span></span>
-        </a>
-        <p id="thename">CURRENT THEME - MIDNIGHT FOREST</p>
-        </div>
+   <div class="hero-actions">
+  <a href="#projects" class="hero-cta">Explore my work</a>
+  <p id="themeName">CURRENT THEME - MIDNIGHT FOREST</p>
+    </div>
         </div>
         <div class="hero-art">
             <div class="art-orbit orbit-one">
@@ -60,40 +58,40 @@
     <h2 class="section-title">About Me</h2>
 
     <div class="about-editorial">
-      <div class="about-copy">
+      <div class="about-copy scroll-reveal">
         <p class="about-lead">
           I'm a Design Engineer and Creative Developer bridging visual design systems with expressive front-end code.
         </p>
         <p>
-          I focus on building calm, detail-oriented web interfaces from the ground up-combining editorial typography, 
-          cohesive color architecture, and tactile motion. Every study in this portfolio explores how thoughful design
+          I focus on building calm, detail-oriented web interfaces from the ground up - combining editorial typography, 
+          cohesive color architecture, and tactile motion. Every study in this portfolio explores how thoughtful design
           and clean code elevate the user experience.
         </p>
       </div>
 
       <div class="pillars-grid">
-        <div class="pillar-card">
+        <div class="pillar-card scroll-reveal delay-1">
           <span class="pillar-num">01</span>
           <h3>Design Systems</h3>
           <p>Editorial typography, color tokens, and unified layout grids.</p>
         </div>
 
-        <div class="pillar-card">
+        <div class="pillar-card scroll-reveal delay-2">
           <span class="pillar-num">02</span>
           <h3>Creative Code</h3>
-          <p>Interactive interfaces built with sematic HTML, CSS & JS.</p>
+          <p>Interactive interfaces built with semantic HTML, CSS & JS.</p>
         </div>
 
-        <div class="pillar-card">
+        <div class="pillar-card scroll-reveal delay-3">
           <span class="pillar-num">03</span>
           <h3>Motion & Feel</h3>
           <p>Choreographed transitions and tactile micro-interactions.</p>
         </div>
 
-        <div class="pillar-card">
+        <div class="pillar-card scroll-reveal delay-4">
           <span class="pillar-num">04</span>
           <h3>UI Architecture</h3>
-          <p>Responsive, accesible layouts engineered across every screen.</p>
+          <p>Responsive, accessible layouts engineered across every screen.</p>
         </div>
       </div>
     </div>
@@ -106,9 +104,9 @@
             <span class="eyebrow">02 / Selected Works</span>
             <h2 class="section-title">My Projects</h2>
 
-    <div class="bento-projects">
+    <div class="bento-projects"> 
   <!-- Slot 1: Tall Left Feature (Atmosphere Studio) -->
-  <a href="atmosphere.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-tall">
+  <a href="atmosphere.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-tall scroll-reveal delay 1">
     <div class="bento-top">
       <span class="preview-label">OBJECT STUDY — 03 / FLAGSHIP</span>
       <span class="preview-arrow">↗</span>
@@ -134,7 +132,7 @@
   </a>
 
   <!-- Slot 2: Top-Right Wide Card (My First Website) -->
-  <a href="project.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-wide">
+  <a href="project.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-wide scroll-reveal delay-2">
     <div class="bento-top">
       <span class="preview-label">OBJECT STUDY — 01</span>
       <span class="preview-arrow">↗</span>
@@ -166,7 +164,7 @@
   </a>
 
   <!-- Slot 3: Bottom-Middle Compact Card (Creative Experiments) -->
-  <a href="experiments.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-small">
+  <a href="experiments.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-small scroll-reveal delay-3">
     <div class="bento-top">
       <span class="preview-label">OBJECT STUDY — 02</span>
       <span class="preview-arrow">↗</span>
@@ -185,7 +183,7 @@
 
   <!-- Slot 4: Bottom-Right Placeholder (Ready for Project 04) -->
   
-      <a href="showcase.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-small">
+      <a href="showcase.html" target="_blank" rel="noopener noreferrer" class="bento-card bento-small scroll-reveal delay-4">
   <div class="bento-top">
     <span class="preview-label">OBJECT STUDY — 04</span>
     <span class="preview-arrow">↗</span>
@@ -197,20 +195,20 @@
     <ul class="project-tags">
       <li>HTML</li>
       <li>CSS</li>
-      <li>JS</li>
+      <li>JavaScript</li>
     </ul>
   </div>
 </a>
 </div>
-</sevtion>
+</section>
 
    <section id="contact" class="contact-section">
   <div class="container">
-    <div class="contact-card">
+    <div class="contact-card scroll-reveal">
       <span class="eyebrow">03 / Get In Touch</span>
       <h2 class="section-title">Let's create something together.</h2>
       <p class="contact-sub">
-        Open to Design Engineering, Creative Development, and front-end opportunities-or just talking shop about design and code.
+        Open to Design Engineering, Creative Development, and front-end opportunities - or just talking shop about design and code.
       </p>
 
       <div class="contact-actions">
@@ -245,10 +243,24 @@
     copyBtn.textContent = 'Copied! ✓';
     setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2000);
   });
+
+
+    // 2. Smooth Scroll-Reveal Observer
+    const revealElements = document.querySelectorAll('.scroll-reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+          } else {
+            entry.target.classList.remove('revealed');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
 </script>  
-    
-  
-
-
 </body>
 </html>

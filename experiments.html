@@ -1,10 +1,11 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creative Experiments | Object Study — 02</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23161813' stroke='%23c8cfa0' stroke-width='3'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='22' fill='%23f4f4f0' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E">
 </head>
 <body class="case-study-page">
 
@@ -86,27 +87,27 @@
           </div>
 
           <!-- Study 03: Ambient Atmosphere Switcher -->
-    <div class="lab-card">
-          <div class="lab-stage theme-stage" id="theme-stage" data-mood="ambient">
-          <span class="stage-hint" id="mood-label">GLOW — AMBIENT SAGE</span>
-          <div class="mood-controls">
-         <button class="mood-btn" data-theme="subtle">Subtle</button>
-         <button class="mood-btn active" data-theme="ambient">Ambient</button>
-         <button class="mood-btn" data-theme="radiant">Radiant</button>
-    </div>
-  </div>
-  <div class="lab-info">
-    <span class="lab-num">EXP — 03</span>
-    <h3>Luminescence & Glow Study</h3>
-    <p>Modulates radial spotlight spread and border luminescence within the signature Midnight Forest palette.</p>
-  </div>
-</div>
+          <div class="lab-card">
+            <div class="lab-stage theme-stage" id="theme-stage" data-mood="ambient">
+              <span class="stage-hint" id="mood-label">GLOW — AMBIENT SAGE</span>
+              <div class="mood-controls" id="theme-controls">
+                <button type="button" class="mood-btn" data-theme="subtle">Subtle</button>
+                <button type="button" class="mood-btn active" data-theme="ambient">Ambient</button>
+                <button type="button" class="mood-btn" data-theme="radiant">Radiant</button>
+              </div>
+            </div>
+            <div class="lab-info">
+              <span class="lab-num">EXP — 03</span>
+              <h3>Luminescence & Glow Study</h3>
+              <p>Modulates radial spotlight spread and border luminescence within the signature Midnight Forest palette.</p>
+            </div>
+          </div>
 
           <!-- Study 04: Tactile Ripple Pill -->
           <div class="lab-card">
             <div class="lab-stage" id="ripple-stage">
               <span class="stage-hint">Click button for radial pulse</span>
-              <button class="tactile-btn" id="tactile-btn">
+              <button type="button" class="tactile-btn" id="tactile-btn">
                 Trigger Pulse ↗
               </button>
             </div>
@@ -117,6 +118,42 @@
             </div>
           </div>
 
+          <!-- Study 05: Vector Path Choreography (Full-Width Bottom Feature) -->
+          <div class="lab-card lab-card-wide">
+            <div class="lab-stage vector-stage" id="vector-stage">
+              <span class="stage-hint" id="vector-label">VECTOR — ORBITAL GEOMETRY</span>
+
+              <!-- Interactive SVG Vector Canvas -->
+              <svg class="vector-canvas" id="vector-svg" viewBox="0 0 240 240" aria-label="Interactive vector motion study">
+                <circle class="vec-guide" cx="120" cy="120" r="96" />
+                <path
+                  id="morph-path"
+                  class="vec-stroke"
+                  d="M 120,32 C 168.6,32 208,71.4 208,120 C 208,168.6 168.6,208 120,208 C 71.4,208 32,168.6 32,120 C 32,71.4 71.4,32 120,32 Z"
+                />
+                <path
+                  id="inner-vector"
+                  class="vec-inner"
+                  d="M 120,56 L 184,120 L 120,184 L 56,120 Z"
+                />
+                <circle class="vec-node" cx="120" cy="120" r="6" />
+              </svg>
+
+              <!-- Shape & Stroke Controls -->
+              <div class="mood-controls" id="vector-controls">
+                <button type="button" class="mood-btn active" data-shape="orbit">Orbit</button>
+                <button type="button" class="mood-btn" data-shape="lotus">Lotus</button>
+                <button type="button" class="mood-btn" data-shape="astrolabe">Astrolabe</button>
+                <button type="button" class="mood-btn" id="redraw-btn">Redraw ↻</button>
+              </div>
+            </div>
+
+            <div class="lab-info">
+              <span class="lab-num">EXP — 05</span>
+              <h3>Vector Path & Stroke Choreography</h3>
+              <p>Combines Illustrator-style cubic Bézier curves with CSS stroke-dashoffset self-drawing and real-time path morphing.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -131,9 +168,10 @@
             More WebGL, scroll-driven animations, and interactive interface studies are added here as I build them.
           </p>
           <div class="contact-actions">
-            <a href="index.html#projects" class="contact-btn primary">← Back to Projects</a>
-            <a href="project.html" class="contact-btn">View Case Study 01 ↗</a>
+            <a href="index.html#projects" class="contact-btn primary">← Back to Portfolio</a>
+            <a href="index.html#contact" class="contact-btn">Get In Touch ↗</a>
           </div>
+
         </div>
       </div>
     </section>
@@ -152,29 +190,33 @@
     const magStage = document.getElementById('magnetic-stage');
     const magOrb = document.getElementById('magnetic-orb');
 
-    magStage.addEventListener('mousemove', (e) => {
-      const rect = magStage.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      magOrb.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px) scale(1.08)`;
-    });
+    if (magStage && magOrb) {
+      magStage.addEventListener('mousemove', (e) => {
+        const rect = magStage.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        magOrb.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px) scale(1.08)`;
+      });
 
-    magStage.addEventListener('mouseleave', () => {
-      magOrb.style.transform = 'translate(0px, 0px) scale(1)';
-    });
+      magStage.addEventListener('mouseleave', () => {
+        magOrb.style.transform = 'translate(0px, 0px) scale(1)';
+      });
+    }
 
     // EXP 02: Kinetic Orbital Rings Toggle
     const orbitStage = document.getElementById('orbit-stage');
     const kineticSystem = document.getElementById('kinetic-system');
 
-    orbitStage.addEventListener('click', () => {
-      kineticSystem.classList.toggle('boosted');
-    });
+    if (orbitStage && kineticSystem) {
+      orbitStage.addEventListener('click', () => {
+        kineticSystem.classList.toggle('boosted');
+      });
+    }
 
-    // EXP 03: Ambient Atmosphere Switcher
+    // EXP 03: Ambient Atmosphere Switcher (scoped to #theme-controls)
     const themeStage = document.getElementById('theme-stage');
     const moodLabel = document.getElementById('mood-label');
-    const moodBtns = document.querySelectorAll('.mood-btn');
+    const themeBtns = document.querySelectorAll('#theme-controls .mood-btn[data-theme]');
 
     const moodNames = {
       subtle: 'GLOW — SUBTLE CHARCOAL',
@@ -182,29 +224,95 @@
       radiant: 'GLOW — RADIANT FOREST'
     };
 
-    moodBtns.forEach((btn) => {
+    themeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        moodBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
         const selected = btn.dataset.theme;
-        themeStage.dataset.mood = selected;
-        moodLabel.textContent = moodNames[selected];
+        if (!selected || !moodNames[selected]) return;
+        themeBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (themeStage) themeStage.dataset.mood = selected;
+        if (moodLabel) moodLabel.textContent = moodNames[selected];
       });
     });
 
     // EXP 04: Tactile Ripple Button
     const tactileBtn = document.getElementById('tactile-btn');
 
-    tactileBtn.addEventListener('click', (e) => {
-      const rect = tactileBtn.getBoundingClientRect();
-      const ripple = document.createElement('span');
-      ripple.className = 'btn-ripple';
-      ripple.style.left = `${e.clientX - rect.left}px`;
-      ripple.style.top = `${e.clientY - rect.top}px`;
-      tactileBtn.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 650);
+    if (tactileBtn) {
+      tactileBtn.addEventListener('click', (e) => {
+        const rect = tactileBtn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'btn-ripple';
+        ripple.style.left = `${e.clientX - rect.left}px`;
+        ripple.style.top = `${e.clientY - rect.top}px`;
+        tactileBtn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 650);
+      });
+    }
+
+    // EXP 05: Vector Path Morphing, Stroke Redraw & Pointer Tilt
+    const morphPath = document.getElementById('morph-path');
+    const innerVector = document.getElementById('inner-vector');
+    const vectorLabel = document.getElementById('vector-label');
+    const vectorStage = document.getElementById('vector-stage');
+    const vectorSvg = document.getElementById('vector-svg');
+    const redrawBtn = document.getElementById('redraw-btn');
+
+    const vectorShapes = {
+      orbit: {
+        label: 'VECTOR — ORBITAL GEOMETRY',
+        outer: 'M 120,32 C 168.6,32 208,71.4 208,120 C 208,168.6 168.6,208 120,208 C 71.4,208 32,168.6 32,120 C 32,71.4 71.4,32 120,32 Z',
+        inner: 'M 120,56 L 184,120 L 120,184 L 56,120 Z'
+      },
+      lotus: {
+        label: 'VECTOR — BÉZIER LOTUS',
+        outer: 'M 120,24 C 148,76 196,76 216,120 C 196,164 148,164 120,216 C 92,164 44,164 24,120 C 44,76 92,76 120,24 Z',
+        inner: 'M 120,48 C 142,92 148,98 192,120 C 148,142 142,148 120,192 C 98,148 92,142 48,120 C 92,98 98,92 120,48 Z'
+      },
+      astrolabe: {
+        label: 'VECTOR — STAR ASTROLABE',
+        outer: 'M 120,24 L 146,94 L 216,120 L 146,146 L 120,216 L 94,146 L 24,120 L 94,94 Z',
+        inner: 'M 120,64 C 150.9,64 176,89.1 176,120 C 176,150.9 150.9,176 120,176 C 89.1,176 64,150.9 64,120 C 64,89.1 89.1,64 120,64 Z'
+      }
+    };
+
+    const shapeBtns = document.querySelectorAll('#vector-controls .mood-btn[data-shape]');
+    shapeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const shape = vectorShapes[btn.dataset.shape];
+        if (!shape) return;
+        shapeBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (morphPath) morphPath.setAttribute('d', shape.outer);
+        if (innerVector) innerVector.setAttribute('d', shape.inner);
+        if (vectorLabel) vectorLabel.textContent = shape.label;
+      });
     });
+
+    if (redrawBtn && morphPath) {
+      redrawBtn.addEventListener('click', () => {
+        morphPath.classList.add('is-drawing');
+        void morphPath.getBoundingClientRect();
+        morphPath.classList.remove('is-drawing');
+      });
+    }
+
+    if (vectorStage && vectorSvg) {
+      vectorStage.addEventListener('mousemove', (e) => {
+        const rect = vectorStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        vectorSvg.style.transform = `rotateX(${(-y * 18).toFixed(1)}deg) rotateY(${(x * 18).toFixed(1)}deg)`;
+      });
+
+      vectorStage.addEventListener('mouseleave', () => {
+        vectorSvg.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
   </script>
 
 </body>
 </html>
+```[cite: 2]
+
+Want to check `project.html` or `showcase.html` next?

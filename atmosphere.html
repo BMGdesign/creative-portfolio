@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atmosphere Studio | Object Study — 03</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23161813' stroke='%23c8cfa0' stroke-width='3'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='22' fill='%23f4f4f0' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23161813' stroke='%23c8cfa0' stroke-width='3'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='22' fill='%23f4f4f0' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E">
   <style>
     /* Scoped Styles for Atmosphere Studio (Object Study — 03) */
     .atmo-controls {
@@ -62,13 +62,16 @@
     }
 
     .atmo-visualizer {
+      --atmo-glow: rgba(200, 207, 160, 0.22);
+      --atmo-border: rgba(200, 207, 160, 0.45);
+      --atmo-accent: #c8cfa0;
       position: relative;
       min-height: 360px;
       border-radius: 20px;
-      border: 1px solid rgba(200, 207, 160, 0.45);
+      border: 1px solid var(--atmo-border);
       background: radial-gradient(
         circle at 50% 50%,
-        rgba(200, 207, 160, 0.22),
+        var(--atmo-glow),
         rgba(22, 24, 19, 0.95) 72%
       );
       padding: 2rem;
@@ -86,7 +89,8 @@
       font-size: 0.7rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #c8cfa0;
+      color: var(--atmo-accent);
+      transition: color 0.6s ease;
     }
 
     .atmo-orb-wrap {
@@ -103,21 +107,23 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 1px dashed rgba(200, 207, 160, 0.5);
+      border: 1px dashed var(--atmo-border);
       animation: spinAtmo var(--wind-speed, 14s) linear infinite;
+      transition: border-color 0.6s ease;
     }
 
     .atmo-core {
       width: 112px;
       height: 112px;
       border-radius: 50%;
-      border: 1px solid #c8cfa0;
-      background: radial-gradient(circle, rgba(200, 207, 160, 0.35), rgba(22, 24, 19, 0.92));
+      border: 1px solid var(--atmo-accent);
+      background: radial-gradient(circle, var(--atmo-glow), rgba(22, 24, 19, 0.92));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 35px rgba(200, 207, 160, 0.3);
+      box-shadow: 0 0 35px var(--atmo-glow);
+      transition: border-color 0.6s ease, box-shadow 0.6s ease, background 0.6s ease;
     }
 
     .atmo-temp {
@@ -132,8 +138,11 @@
       font-size: 0.65rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #c8cfa0;
+      color: var(--atmo-accent);
       margin-top: 0.35rem;
+      text-align: center;
+      padding: 0 0.5rem;
+      transition: color 0.6s ease;
     }
 
     .atmo-metrics {
@@ -236,8 +245,8 @@
             placeholder="Search any city (e.g., Tokyo, London, NYC)..."
             aria-label="Search city"
           />
-          <button type="submit" class="atmo-preset active">Search</button>
-          <button type="button" class="atmo-preset" data-city="Miami">Miami</button>
+          <button type="submit" class="atmo-preset" id="search-btn">Search</button>
+          <button type="button" class="atmo-preset active" data-city="Miami">Miami</button>
           <button type="button" class="atmo-preset" data-city="Tokyo">Tokyo</button>
           <button type="button" class="atmo-preset" data-city="London">London</button>
         </form>
@@ -248,7 +257,7 @@
           <div class="atmo-visualizer" id="atmo-visualizer">
             <div class="atmo-top-bar">
               <span id="location-name">MIAMI, US</span>
-              <span id="coords-display">25.77°N, 80.19°W</span>
+              <span id="coords-display">25.77°, -80.19°</span>
             </div>
 
             <div class="atmo-orb-wrap">
@@ -261,7 +270,7 @@
 
             <div class="atmo-top-bar">
               <span>LIVE TELEMETRY</span>
-              <span id="status-msg">SYNCED</span>
+              <span id="status-msg" aria-live="polite">SYNCED</span>
             </div>
           </div>
 
@@ -304,103 +313,153 @@
   </footer>
 
   <script>
-  const weatherCodes = {
-    0: 'CLEAR SKY',
-    1: 'MAINLY CLEAR',
-    2: 'PARTLY CLOUDY',
-    3: 'OVERCAST',
-    45: 'FOGGY',
-    48: 'RIME FOG',
-    51: 'LIGHT DRIZZLE',
-    53: 'DRIZZLE',
-    55: 'HEAVY DRIZZLE',
-    61: 'LIGHT RAIN',
-    63: 'RAIN',
-    65: 'HEAVY RAIN',
-    71: 'LIGHT SNOW',
-    73: 'SNOW',
-    75: 'HEAVY SNOW',
-    80: 'RAIN SHOWERS',
-    95: 'THUNDERSTORM'
-  };
+    const weatherCodes = {
+      0: 'CLEAR SKY',
+      1: 'MAINLY CLEAR',
+      2: 'PARTLY CLOUDY',
+      3: 'OVERCAST',
+      45: 'FOGGY',
+      48: 'RIME FOG',
+      51: 'LIGHT DRIZZLE',
+      53: 'DRIZZLE',
+      55: 'HEAVY DRIZZLE',
+      61: 'LIGHT RAIN',
+      63: 'RAIN',
+      65: 'HEAVY RAIN',
+      71: 'LIGHT SNOW',
+      73: 'SNOW',
+      75: 'HEAVY SNOW',
+      80: 'RAIN SHOWERS',
+      95: 'THUNDERSTORM'
+    };
 
-  async function loadCityWeather(cityName) {
-    const statusMsg = document.getElementById('status-msg');
-    statusMsg.textContent = 'FETCHING...';
+    let activeRequestId = 0;
 
-    try {
-      // 1. Geocode city name to coordinates
-      const geoUrl = new URL('https://open-meteo.com');
-geoUrl.hostname = ['geocoding-api', 'open-meteo', 'com'].join('.');
-geoUrl.pathname = '/v1/search';
-      geoUrl.searchParams.set('name', cityName);
-      geoUrl.searchParams.set('count', '1');
-      geoUrl.searchParams.set('language', 'en');
-      geoUrl.searchParams.set('format', 'json');
+    function setActiveControl(cityName, isCustomSearch = false) {
+      const searchBtn = document.getElementById('search-btn');
+      const presetBtns = document.querySelectorAll('.atmo-preset[data-city]');
+      let matchedPreset = false;
 
-      const geoRes = await fetch(geoUrl);
-      const geoData = await geoRes.json();
+      presetBtns.forEach((btn) => {
+        const isMatch = btn.dataset.city.toLowerCase() === cityName.toLowerCase();
+        btn.classList.toggle('active', isMatch);
+        if (isMatch) matchedPreset = true;
+      });
 
-      if (!geoData.results || geoData.results.length === 0) {
-        statusMsg.textContent = 'CITY NOT FOUND';
-        return;
-      }
-
-      const place = geoData.results[0];
-      document.getElementById('location-name').textContent =
-        `${place.name.toUpperCase()}, ${place.country_code}`;
-      document.getElementById('coords-display').textContent =
-        `${place.latitude.toFixed(2)}°, ${place.longitude.toFixed(2)}°`;
-
-      // 2. Fetch live weather telemetry
-      const wxUrl = new URL('https://open-meteo.com');
-wxUrl.hostname = ['api', 'open-meteo', 'com'].join('.');
-wxUrl.pathname = '/v1/forecast';
-      wxUrl.searchParams.set('latitude', place.latitude);
-      wxUrl.searchParams.set('longitude', place.longitude);
-      wxUrl.searchParams.set(
-        'current',
-        'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m'
-      );
-      wxUrl.searchParams.set('temperature_unit', 'fahrenheit');
-      wxUrl.searchParams.set('wind_speed_unit', 'mph');
-
-      const wxRes = await fetch(wxUrl);
-      const wxData = await wxRes.json();
-      const cur = wxData.current;
-
-      // 3. Update UI values
-      document.getElementById('temp-display').textContent = `${Math.round(cur.temperature_2m)}°`;
-      document.getElementById('cond-display').textContent = weatherCodes[cur.weather_code] || 'ACTIVE';
-      document.getElementById('feels-display').textContent = `${Math.round(cur.apparent_temperature)}°F`;
-      document.getElementById('wind-display').textContent = `${Math.round(cur.wind_speed_10m)} mph`;
-      document.getElementById('humidity-display').textContent = `${cur.relative_humidity_2m}%`;
-      document.getElementById('day-display').textContent = cur.is_day ? 'Daylight' : 'Night';
-
-      // 4. Map wind speed to ring rotation speed
-      const speedSec = Math.max(3, Math.min(20, 24 - cur.wind_speed_10m * 0.8));
-      document.getElementById('atmo-ring').style.setProperty('--wind-speed', `${speedSec}s`);
-
-      statusMsg.textContent = 'LIVE SYNCED';
-    } catch (err) {
-      statusMsg.textContent = 'OFFLINE';
+      searchBtn.classList.toggle('active', isCustomSearch && !matchedPreset);
     }
-  }
 
-  document.getElementById('city-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = document.getElementById('city-input').value.trim();
-    if (val) loadCityWeather(val);
-  });
+    function applyAtmosphereMood(cur) {
+      const viz = document.getElementById('atmo-visualizer');
+      const isStormOrRain = cur.weather_code >= 51;
+  
+if (!cur.is_day) {
+  viz.style.setProperty('--atmo-glow', 'rgba(84, 108, 86, 0.28)');
+  viz.style.setProperty('--atmo-border', 'rgba(134, 158, 128, 0.42)');
+  viz.style.setProperty('--atmo-accent', '#9eb596');
+      } else if (isStormOrRain) {
+        viz.style.setProperty('--atmo-glow', 'rgba(125, 168, 178, 0.24)');
+        viz.style.setProperty('--atmo-border', 'rgba(125, 168, 178, 0.45)');
+        viz.style.setProperty('--atmo-accent', '#8fc2ce');
+      } else if (cur.temperature_2m >= 82) {
+        viz.style.setProperty('--atmo-glow', 'rgba(218, 176, 118, 0.25)');
+        viz.style.setProperty('--atmo-border', 'rgba(218, 176, 118, 0.48)');
+        viz.style.setProperty('--atmo-accent', '#e2be86');
+      } else {
+        viz.style.setProperty('--atmo-glow', 'rgba(200, 207, 160, 0.24)');
+        viz.style.setProperty('--atmo-border', 'rgba(200, 207, 160, 0.45)');
+        viz.style.setProperty('--atmo-accent', '#c8cfa0');
+      }
+    }
 
-  const presetBtns = document.querySelectorAll('.atmo-preset[data-city]');
-  presetBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      presetBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      loadCityWeather(btn.dataset.city);
+    async function loadCityWeather(cityName) {
+      const reqId = ++activeRequestId;
+      const statusMsg = document.getElementById('status-msg');
+      statusMsg.textContent = 'FETCHING...';
+
+      try {
+        // 1. Geocode city name to coordinates
+        const geoUrl = new URL('https://geocoding-api.open-meteo.com/v1/search');
+        geoUrl.searchParams.set('name', cityName);
+        geoUrl.searchParams.set('count', '1');
+        geoUrl.searchParams.set('language', 'en');
+        geoUrl.searchParams.set('format', 'json');
+
+        const geoRes = await fetch(geoUrl);
+        if (!geoRes.ok) throw new Error('Geocoding request failed');
+        const geoData = await geoRes.json();
+
+        if (reqId !== activeRequestId) return;
+
+        if (!geoData.results || geoData.results.length === 0) {
+          statusMsg.textContent = 'CITY NOT FOUND';
+          return;
+        }
+
+        const place = geoData.results[0];
+        const region = place.country_code || place.country || '';
+        document.getElementById('location-name').textContent = region
+          ? `${place.name.toUpperCase()}, ${region.toUpperCase()}`
+          : place.name.toUpperCase();
+        document.getElementById('coords-display').textContent =
+          `${place.latitude.toFixed(2)}°, ${place.longitude.toFixed(2)}°`;
+
+        // 2. Fetch live weather telemetry
+        const wxUrl = new URL('https://api.open-meteo.com/v1/forecast');
+        wxUrl.searchParams.set('latitude', place.latitude);
+        wxUrl.searchParams.set('longitude', place.longitude);
+        wxUrl.searchParams.set(
+          'current',
+          'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m'
+        );
+        wxUrl.searchParams.set('temperature_unit', 'fahrenheit');
+        wxUrl.searchParams.set('wind_speed_unit', 'mph');
+
+        const wxRes = await fetch(wxUrl);
+        if (!wxRes.ok) throw new Error('Weather request failed');
+        const wxData = await wxRes.json();
+
+        if (reqId !== activeRequestId) return;
+
+        const cur = wxData.current;
+
+        // 3. Update UI values
+        document.getElementById('temp-display').textContent = `${Math.round(cur.temperature_2m)}°`;
+        document.getElementById('cond-display').textContent = weatherCodes[cur.weather_code] || 'ACTIVE';
+        document.getElementById('feels-display').textContent = `${Math.round(cur.apparent_temperature)}°F`;
+        document.getElementById('wind-display').textContent = `${Math.round(cur.wind_speed_10m)} mph`;
+        document.getElementById('humidity-display').textContent = `${cur.relative_humidity_2m}%`;
+        document.getElementById('day-display').textContent = cur.is_day ? 'Daylight' : 'Night';
+
+        // 4. Map wind speed to ring rotation speed & apply ambient mood
+        const speedSec = Math.max(3, Math.min(20, 24 - cur.wind_speed_10m * 0.8));
+        document.getElementById('atmo-ring').style.setProperty('--wind-speed', `${speedSec}s`);
+        applyAtmosphereMood(cur);
+
+        statusMsg.textContent = 'LIVE SYNCED';
+      } catch (err) {
+        if (reqId === activeRequestId) {
+          statusMsg.textContent = 'OFFLINE';
+        }
+      }
+    }
+
+    document.getElementById('city-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('city-input').value.trim();
+      if (!val) return;
+      setActiveControl(val, true);
+      loadCityWeather(val);
     });
-  });
 
-  loadCityWeather('Miami');
-</script>
+    document.querySelectorAll('.atmo-preset[data-city]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveControl(btn.dataset.city, false);
+        loadCityWeather(btn.dataset.city);
+      });
+    });
+
+    loadCityWeather('Miami');
+  </script>
+</body>
+</html>
