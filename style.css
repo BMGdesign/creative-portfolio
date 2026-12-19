@@ -2322,10 +2322,40 @@ section {
   .contact-card {
     padding: 3rem 1.5rem;
   }
-
+  
+  }
   .footer-inner {
     flex-direction: column;
     text-align: center;
   }
+
+  .city-presets,
+  .preset-cities,
+  .city-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    margin: 0 auto 1.25rem;
+    padding: 0;
+  }
+
+  .city-presets button,
+  .preset-cities button,
+  .city-pills button {
+    margin: 0;
+  }
+
+  .decision-card .motion-orb {
+    box-shadow: 0 0 28px rgba(200, 207, 160, 0.42);
+  }
+
+  .decision-card .demo-pill,
+  .decision-card .interaction-visual span {
+    background: rgba(200, 207, 160, 0.14);
+    border-color: rgba(200, 207, 160, 0.75);
+    box-shadow: 0 0 22px rgba(200, 207, 160, 0.22);
+  }
 }
-```[cite: 2, 3]
