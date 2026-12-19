@@ -6,6 +6,30 @@
   <title>Creative Experiments | Object Study — 02</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23161813' stroke='%23c8cfa0' stroke-width='3'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='22' fill='%23f4f4f0' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Mobile touch & centering guards for lab stages and controls */
+    #magnetic-stage,
+    #vector-stage {
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #theme-controls,
+    #vector-controls {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      max-width: 100%;
+    }
+
+    #theme-controls .mood-btn,
+    #vector-controls .mood-btn {
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body class="case-study-page">
 
@@ -59,20 +83,20 @@
           <!-- Study 01: Magnetic Cursor Orb -->
           <div class="lab-card">
             <div class="lab-stage" id="magnetic-stage">
-              <span class="stage-hint">Move cursor inside frame</span>
+              <span class="stage-hint">Move or drag inside frame</span>
               <div class="magnetic-orb" id="magnetic-orb">BM</div>
             </div>
             <div class="lab-info">
               <span class="lab-num">EXP — 01</span>
               <h3>Magnetic Cursor Orb</h3>
-              <p>Tracks pointer coordinates inside the stage and applies smooth spring-like translation toward the cursor.</p>
+              <p>Tracks pointer coordinates inside the stage and applies smooth spring-like translation toward the cursor or touch.</p>
             </div>
           </div>
 
           <!-- Study 02: Kinetic Orbital Rings -->
           <div class="lab-card">
             <div class="lab-stage" id="orbit-stage">
-              <span class="stage-hint">Click stage to reverse & boost</span>
+              <span class="stage-hint">Click stage to reverse &amp; boost</span>
               <div class="kinetic-system" id="kinetic-system">
                 <div class="k-ring outer"></div>
                 <div class="k-ring middle"></div>
@@ -98,7 +122,7 @@
             </div>
             <div class="lab-info">
               <span class="lab-num">EXP — 03</span>
-              <h3>Luminescence & Glow Study</h3>
+              <h3>Luminescence &amp; Glow Study</h3>
               <p>Modulates radial spotlight spread and border luminescence within the signature Midnight Forest palette.</p>
             </div>
           </div>
@@ -108,7 +132,7 @@
             <div class="lab-stage" id="ripple-stage">
               <span class="stage-hint">Click button for radial pulse</span>
               <button type="button" class="tactile-btn" id="tactile-btn">
-                Trigger Pulse ↗
+                Trigger Pulse &#x2197;&#xFE0E;
               </button>
             </div>
             <div class="lab-info">
@@ -144,13 +168,13 @@
                 <button type="button" class="mood-btn active" data-shape="orbit">Orbit</button>
                 <button type="button" class="mood-btn" data-shape="lotus">Lotus</button>
                 <button type="button" class="mood-btn" data-shape="astrolabe">Astrolabe</button>
-                <button type="button" class="mood-btn" id="redraw-btn">Redraw ↻</button>
+                <button type="button" class="mood-btn" id="redraw-btn">Redraw &#x21BB;&#xFE0E;</button>
               </div>
             </div>
 
             <div class="lab-info">
               <span class="lab-num">EXP — 05</span>
-              <h3>Vector Path & Stroke Choreography</h3>
+              <h3>Vector Path &amp; Stroke Choreography</h3>
               <p>Combines Illustrator-style cubic Bézier curves with CSS stroke-dashoffset self-drawing and real-time path morphing.</p>
             </div>
           </div>
@@ -169,9 +193,8 @@
           </p>
           <div class="contact-actions">
             <a href="index.html#projects" class="contact-btn primary">← Back to Portfolio</a>
-            <a href="index.html#contact" class="contact-btn">Get In Touch ↗</a>
+            <a href="index.html#contact" class="contact-btn">Get In Touch &#x2197;&#xFE0E;</a>
           </div>
-
         </div>
       </div>
     </section>
@@ -180,26 +203,47 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span class="footer-brand">MY CREATIVE WORLD</span>
-      <span class="footer-copy">© 2026 Brayan Murillo. Built with HTML, CSS & JS.</span>
+      <span class="footer-copy">© 2026 Brayan Murillo. Built with HTML, CSS &amp; JS.</span>
     </div>
   </footer>
 
   <!-- Interactive Lab JavaScript -->
   <script>
-    // EXP 01: Magnetic Cursor Orb
+    // EXP 01: Magnetic Cursor Orb (Pointer Events for Mouse + Touch)
     const magStage = document.getElementById('magnetic-stage');
     const magOrb = document.getElementById('magnetic-orb');
 
     if (magStage && magOrb) {
-      magStage.addEventListener('mousemove', (e) => {
+      let isPointerTracking = false;
+
+      const moveOrb = (clientX, clientY) => {
         const rect = magStage.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        magOrb.style.transform = `translate(${x * 0.35}px, ${y * 0.35}px) scale(1.08)`;
+        const x = clientX - rect.left - rect.width / 2;
+        const y = clientY - rect.top - rect.height / 2;
+        magOrb.style.transform = `translate(${(x * 0.35).toFixed(1)}px, ${(y * 0.35).toFixed(1)}px) scale(1.08)`;
+      };
+
+      const resetOrb = () => {
+        isPointerTracking = false;
+        magOrb.style.transform = 'translate(0px, 0px) scale(1)';
+      };
+
+      magStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        isPointerTracking = true;
+        moveOrb(e.clientX, e.clientY);
       });
 
-      magStage.addEventListener('mouseleave', () => {
-        magOrb.style.transform = 'translate(0px, 0px) scale(1)';
+      magStage.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse' || isPointerTracking) {
+          moveOrb(e.clientX, e.clientY);
+        }
+      });
+
+      magStage.addEventListener('pointerup', resetOrb);
+      magStage.addEventListener('pointercancel', resetOrb);
+      magStage.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') resetOrb();
       });
     }
 
@@ -298,21 +342,41 @@
     }
 
     if (vectorStage && vectorSvg) {
-      vectorStage.addEventListener('mousemove', (e) => {
+      let isVectorTracking = false;
+
+      const tiltVector = (clientX, clientY) => {
         const rect = vectorStage.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const x = (clientX - rect.left) / rect.width - 0.5;
+        const y = (clientY - rect.top) / rect.height - 0.5;
         vectorSvg.style.transform = `rotateX(${(-y * 18).toFixed(1)}deg) rotateY(${(x * 18).toFixed(1)}deg)`;
+      };
+
+      const resetVector = () => {
+        isVectorTracking = false;
+        vectorSvg.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      };
+
+      vectorStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#vector-controls, button')) return;
+        isVectorTracking = true;
+        tiltVector(e.clientX, e.clientY);
       });
 
-      vectorStage.addEventListener('mouseleave', () => {
-        vectorSvg.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      vectorStage.addEventListener('pointermove', (e) => {
+        if (e.target.closest('#vector-controls, button')) return;
+        if (e.pointerType === 'mouse' || isVectorTracking) {
+          tiltVector(e.clientX, e.clientY);
+        }
+      });
+
+      vectorStage.addEventListener('pointerup', resetVector);
+      vectorStage.addEventListener('pointercancel', resetVector);
+      vectorStage.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') resetVector();
       });
     }
   </script>
 
 </body>
 </html>
-```[cite: 2]
-
-Want to check `project.html` or `showcase.html` next?
+```[cite: 7]

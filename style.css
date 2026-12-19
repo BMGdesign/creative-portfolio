@@ -1497,6 +1497,9 @@ section {
   text-transform: uppercase;
   text-decoration: none;
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .contact-btn:hover {
@@ -1546,17 +1549,6 @@ section {
   color: rgba(244, 244, 240, 0.55);
 }
 
-@media (max-width: 640px) {
-  .contact-card {
-    padding: 3rem 1.5rem;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
 /* =========================================
    CASE STUDY PAGE (project.html)
    ========================================= */
@@ -1574,10 +1566,17 @@ section {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
 }
 
 .brand-link,
 .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  line-height: 1.1;
+  flex-shrink: 0;
   text-decoration: none;
   font-size: 0.78rem;
   letter-spacing: 0.14em;
@@ -2282,6 +2281,11 @@ section {
     padding: 0 !important;
     margin: 0 !important;
   }
+  .brand-link,
+  .back-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+  }
 
   .art-core {
     width: 130px !important;
@@ -2309,6 +2313,19 @@ section {
 
   header nav a {
     font-size: 0.8rem !important;
+  }
+  .case-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .contact-card {
+    padding: 3rem 1.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
   }
 }
 ```[cite: 2, 3]
